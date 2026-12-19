@@ -251,15 +251,16 @@ var val=function(id){return (document.getElementById(id).value||'').trim();};
 var btn=document.getElementById('su-submit');
 if(btn.disabled)return;
 btn.disabled=true;btn.textContent='SENDING...';btn.style.opacity='0.7';
-var to=['sam.bhullar','icloud.com'].join('@');
-var payload={'First name':val('su-first'),'Last name':val('su-last'),'email':val('su-email'),'Phone':val('su-phone')||'(not given)','ZIP code':val('su-zip'),'Address':val('su-address')||'(not given)','_subject':'New sign-up on sambhullar.com: '+val('su-first')+' '+val('su-last'),'_replyto':val('su-email'),'_template':'table','_captcha':'false'};
+var payload={'access_key':'b00d024b-79bd-4b0d-865a-8cf0b49c9096','subject':'New sign-up on sambhullar.com: '+val('su-first')+' '+val('su-last'),'from_name':'sambhullar.com','First name':val('su-first'),'Last name':val('su-last'),'email':val('su-email'),'Phone':val('su-phone')||'(not given)','ZIP code':val('su-zip'),'Address':val('su-address')||'(not given)','botcheck':''};
 var done=function(good){
+if(finished)return;finished=true;clearTimeout(timer);
 btn.disabled=false;btn.textContent='KEEP ME POSTED';btn.style.opacity='1';
 if(good){ok.textContent='Thank you. You are on the list.';ok.hidden=false;['su-first','su-last','su-email','su-phone','su-zip','su-address'].forEach(function(id){document.getElementById(id).value='';});}
 else{show('Sorry, that did not go through. Please try again in a moment.');}
 };
-fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-.then(function(r){return r.json().then(function(d){return r.ok&&(d.success===true||d.success==='true');});})
+var finished=false;var timer=setTimeout(function(){done(false);},20000);
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+.then(function(r){return r.json().then(function(d){return r.ok&&d.success===true;});})
 .then(done).catch(function(){done(false);});
 }
 document.getElementById('su-submit').addEventListener('click',submit);

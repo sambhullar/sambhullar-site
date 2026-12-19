@@ -199,7 +199,7 @@ h1,h2,h3,.slogan{text-wrap:balance}
 <form id="signup" novalidate style="box-sizing: border-box; width: 100%; max-width: 780px; background: #FFFFFF; border-top: 8px solid #C8102E; box-shadow: 0 18px 40px rgba(0,0,0,0.55); padding: 28px; margin-top: 10px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 4px; text-align: left">
 <div style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase; color: #07142B">Stay in touch</div>
-<div style="font-size: 16px; line-height: 1.5; color: #2B3852">Get a short update from Sam about once a month. No spam, and your details are never shared.</div>
+<div style="font-size: 16px; line-height: 1.5; color: #2B3852">Get a short update from Sam about once a month. No spam, and your details are never sold.</div>
 </div>
 <div class="g-form" style="display: grid; gap: 16px">
 <label for="su-first" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #07142B; text-align: left"><span>First name<span aria-hidden="true" style="color: #C8102E"> *</span></span><input id="su-first" name="first_name" type="text" autocomplete="given-name" required aria-required="true" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; font-size: 16px; font-family: Inter, sans-serif; color: #07142B; background: #FFFFFF; border: 2px solid #8A94A6; border-radius: 3px"></label>
@@ -209,6 +209,7 @@ h1,h2,h3,.slogan{text-wrap:balance}
 <label for="su-zip" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #07142B; text-align: left"><span>ZIP code<span aria-hidden="true" style="color: #C8102E"> *</span></span><input id="su-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" required aria-required="true" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; font-size: 16px; font-family: Inter, sans-serif; color: #07142B; background: #FFFFFF; border: 2px solid #8A94A6; border-radius: 3px"></label>
 <label for="su-address" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #07142B; text-align: left"><span>Address (optional)</span><input id="su-address" name="address" type="text" autocomplete="street-address" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; font-size: 16px; font-family: Inter, sans-serif; color: #07142B; background: #FFFFFF; border: 2px solid #8A94A6; border-radius: 3px"></label>
 </div>
+<div hidden aria-hidden="true"><label for="su-hp">Leave this box empty</label><input id="su-hp" name="company" type="text" tabindex="-1" autocomplete="off"></div>
 <div style="font-size: 14px; line-height: 1.5; color: #2B3852; text-align: left"><span style="color: #C8102E; font-weight: 700">*</span> Required. Phone and address are optional.</div>
 <div id="su-error" role="alert" hidden style="background: #FDECEE; border-left: 5px solid #C8102E; padding: 12px 16px; font-size: 16px; font-weight: 700; color: #8E0B20; text-align: left"></div>
 <div id="su-ok" role="status" hidden style="background: #E9F6EC; border-left: 5px solid #1E7A34; padding: 12px 16px; font-size: 16px; font-weight: 700; color: #14531F; text-align: left">Thank you. You are on the list.</div>
@@ -245,9 +246,21 @@ el.setAttribute('aria-invalid',good?'false':'true');
 if(missing){show('Please fill the mandatory details.');return;}
 if(bad){show('Please enter a valid email and a 5 digit ZIP code.');return;}
 err.hidden=true;
-/* NOT CONNECTED YET: no list service is attached, so nothing is stored or sent. */
-ok.textContent='Thank you. This sign-up opens soon, so nothing was saved yet. Please follow Sam on Facebook for now.';
-ok.hidden=false;
+if(document.getElementById('su-hp').value){ok.textContent='Thank you. You are on the list.';ok.hidden=false;return;}
+var val=function(id){return (document.getElementById(id).value||'').trim();};
+var btn=document.getElementById('su-submit');
+if(btn.disabled)return;
+btn.disabled=true;btn.textContent='SENDING...';btn.style.opacity='0.7';
+var to=['sam.bhullar','icloud.com'].join('@');
+var payload={'First name':val('su-first'),'Last name':val('su-last'),'email':val('su-email'),'Phone':val('su-phone')||'(not given)','ZIP code':val('su-zip'),'Address':val('su-address')||'(not given)','_subject':'New sign-up on sambhullar.com: '+val('su-first')+' '+val('su-last'),'_replyto':val('su-email'),'_template':'table','_captcha':'false'};
+var done=function(good){
+btn.disabled=false;btn.textContent='KEEP ME POSTED';btn.style.opacity='1';
+if(good){ok.textContent='Thank you. You are on the list.';ok.hidden=false;['su-first','su-last','su-email','su-phone','su-zip','su-address'].forEach(function(id){document.getElementById(id).value='';});}
+else{show('Sorry, that did not go through. Please try again in a moment.');}
+};
+fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+.then(function(r){return r.json().then(function(d){return r.ok&&(d.success===true||d.success==='true');});})
+.then(done).catch(function(){done(false);});
 }
 document.getElementById('su-submit').addEventListener('click',submit);
 var form=document.getElementById('signup');

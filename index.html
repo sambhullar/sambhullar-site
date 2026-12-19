@@ -33,6 +33,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F2C9
 .chrome{display:inline-block;padding:0 .16em;background:linear-gradient(#FFFFFF 0%,#F4F6FA 36%,#8E9BB0 53%,#E6EBF2 64%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #C8102E;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
 .hero{min-height:max(620px,56.25vw)}
 h1,h2,h3,.slogan{text-wrap:balance}
+.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:799px){.g-two{grid-template-columns:minmax(0,1fr)}}
+#record{scroll-margin-top:12px}
 .about-body{display:flow-root}
 .about-body p{margin:0 0 18px;font-size:18px;line-height:1.7;color:#2B3852}
 .about-body p:last-child{margin-bottom:0}
@@ -128,6 +131,25 @@ h1,h2,h3,.slogan{text-wrap:balance}
 </div>
 </div>
 
+<div id="record" style="background: #FFFFFF; border-top: 4px solid #F2C94C">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(52px, 8vw, 84px) clamp(20px, 4vw, 32px); display: flex; flex-direction: column; gap: 36px">
+<div class="hd" style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 4px; color: #B00E28">★ THE RECORD</div>
+<h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: clamp(32px, 6.4vw, 56px); line-height: 1.08; text-transform: uppercase; color: #07142B">Not just talk. Years of work.</h2>
+<div style="font-size: 18px; line-height: 1.7; color: #2B3852; max-width: 820px; text-wrap: balance">I have not spent these years on the sidelines. I have done the work, in my own neighborhood and on the street, and I have seen up close what works and what does not.</div>
+</div>
+<div class="g-cards" style="display: grid; gap: 24px">
+<div style="background: #07142B; border-top: 8px solid #C8102E; box-shadow: 0 14px 30px rgba(7,20,43,0.28); padding: 30px; display: flex; flex-direction: column; gap: 12px"><div aria-hidden="true" style="font-family: 'Archivo Black', sans-serif; font-size: 34px; line-height: 1; color: #F2C94C">✓</div><h3 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; text-transform: uppercase; color: #FFFFFF">Reserves kept healthy</h3><div style="font-size: 17px; line-height: 1.6; color: #DCE3EE">When a major repair we never planned for hit our clubhouse, our board got it paid for and still kept the community's reserves healthy.</div></div>
+<div style="background: #07142B; border-top: 8px solid #2F6FDB; box-shadow: 0 14px 30px rgba(7,20,43,0.28); padding: 30px; display: flex; flex-direction: column; gap: 12px"><div aria-hidden="true" style="font-family: 'Archivo Black', sans-serif; font-size: 34px; line-height: 1; color: #F2C94C">✓</div><h3 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; text-transform: uppercase; color: #FFFFFF">Dues kept in check</h3><div style="font-size: 17px; line-height: 1.6; color: #DCE3EE">That same year we held the increase in dues as low as we could. A neighbor's budget came before a bigger cushion.</div></div>
+<div style="background: #07142B; border-top: 8px solid #C8102E; box-shadow: 0 14px 30px rgba(7,20,43,0.28); padding: 30px; display: flex; flex-direction: column; gap: 12px"><div aria-hidden="true" style="font-family: 'Archivo Black', sans-serif; font-size: 34px; line-height: 1; color: #F2C94C">✓</div><h3 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; text-transform: uppercase; color: #FFFFFF">Rules enforced, fairly</h3><div style="font-size: 17px; line-height: 1.6; color: #DCE3EE">Safety and security came first. When something had to be done, we followed through until it was done.</div></div>
+</div>
+<div class="g-two" style="display: grid; gap: 24px">
+<div style="background: #F4F1EA; border-left: 8px solid #B00E28; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; text-transform: uppercase; color: #07142B">My door is open every Saturday</h3><div style="font-size: 17px; line-height: 1.6; color: #2B3852">Any neighbor can sit down with me one on one. I listen, I carry what I hear to the board, and the board decides in the open.</div></div>
+<div style="background: #F4F1EA; border-left: 8px solid #B00E28; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; text-transform: uppercase; color: #07142B">I know how the system works</h3><div style="font-size: 17px; line-height: 1.6; color: #2B3852">My work puts me beside officers, prosecutors, judges and defense attorneys. Leading a board has meant budgets, contracts, vendors and attorneys. I know how decisions get made, and where they get stuck.</div></div>
+</div>
+</div>
+</div>
+
 <div id="fight" style="position: relative; overflow: hidden; background: #07142B">
 <img alt="" aria-hidden="true" src="assets/hero.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0.5">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,14,32,0.82), rgba(5,14,32,0.93))"></div>
@@ -140,7 +162,7 @@ h1,h2,h3,.slogan{text-wrap:balance}
 <div style="background: #FFFFFF; border-top: 8px solid #C8102E; box-shadow: 0 16px 34px rgba(0,0,0,0.45); padding: 32px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'Archivo Black', sans-serif; font-size: 54px; line-height: 1; color: #B00E28">1</div>
 <h3 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; text-transform: uppercase; color: #07142B">No property tax on a senior's home</h3>
-<div style="font-size: 17px; line-height: 1.6; color: #2B3852">They worked hard all their lives. Today Pearland ISD exempts $203,800 of a senior's home from school tax. The City of Pearland exempts $40,000 plus 2.5 percent. Full relief for fixed incomes first, then a fair scale as income grows.</div>
+<div style="font-size: 17px; line-height: 1.6; color: #2B3852">They worked hard all their lives. Today Pearland ISD exempts $203,800 of a senior's home from school tax. The City of Pearland exempts $40,000 plus 2.5 percent. Step one: the city and the county match the school district. Then full relief for fixed incomes, and a fair scale as income grows.</div>
 </div>
 <div style="background: #FFFFFF; border-top: 8px solid #C8102E; box-shadow: 0 16px 34px rgba(0,0,0,0.45); padding: 32px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'Archivo Black', sans-serif; font-size: 54px; line-height: 1; color: #B00E28">2</div>

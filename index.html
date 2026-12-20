@@ -33,7 +33,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F2C9
 .chrome{display:inline-block;padding:0 .16em;background:linear-gradient(#FFFFFF 0%,#F4F6FA 36%,#8E9BB0 53%,#E6EBF2 64%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #C8102E;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
 .hero{min-height:max(620px,56.25vw)}
 h1,h2,h3,.slogan{text-wrap:balance}
-.herocover{min-height:0 !important;position:relative}
 .g-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:799px){.g-two{grid-template-columns:minmax(0,1fr)}}
 #record{scroll-margin-top:12px}
@@ -82,12 +81,23 @@ h1,h2,h3,.slogan{text-wrap:balance}
 </header>
 
 <main>
-<div class="hero herocover" style="background: #07142B; border-bottom: 2px solid #F2C94C">
-<img alt="Banner: Sam Bhullar. Pearland, Brazoria County, Texas. Every Voice Heard. Every Neighbor Served. Public safety, community, accountability, service." width="2560" height="974" src="assets/cover.jpg" style="display: block; width: 100%; height: auto">
-<h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">Sam Bhullar: Pearland, Brazoria County, Texas</h1>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; padding: 20px 20px 22px">
+<div class="hero" style="position: relative; overflow: hidden; background: #07142B; display: flex; align-items: center; justify-content: center">
+<img alt="" aria-hidden="true" src="assets/hero.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 48% 42%, rgba(5,14,32,0.5) 0%, rgba(5,14,32,0.2) 38%, rgba(5,14,32,0) 62%)"></div>
+<div style="position: relative; box-sizing: border-box; width: 100%; max-width: 700px; padding: 24px 24px 15%; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<div class="slogan" style="font-family: 'Kaushan Script', cursive; font-size: clamp(24px, 2.9vw, 38px); line-height: 1.25; color: #FFFFFF; text-shadow: 0 3px 10px rgba(0,0,0,0.9)">Every Voice Heard. Every Neighbor Served.</div>
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-style: italic; line-height: 0.95; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center"><span style="display: flex; align-items: center; gap: 18px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#E9EDF3" stroke="#C8102E" stroke-width="5"></polygon></svg><span class="chrome" style="font-size: clamp(44px, 6vw, 80px)">SAM</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#E9EDF3" stroke="#C8102E" stroke-width="5"></polygon></svg></span><span class="chrome" style="font-size: clamp(52px, 9vw, 118px)">BHULLAR</span></h1>
+<div class="ribbon" style="max-width: 100%; box-sizing: border-box; background: linear-gradient(#D7162F, #9F0E22); border-top: 3px solid #F2C94C; border-bottom: 3px solid #F2C94C; padding: 10px 34px; clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%); font-family: Oswald, sans-serif; font-weight: 700; font-size: clamp(15px, 1.75vw, 22px); letter-spacing: 3px; color: #FFFFFF">PEARLAND ★ BRAZORIA COUNTY ★ TEXAS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; justify-content: center">
 <a target="_blank" rel="noopener" href="https://www.facebook.com/SamBhullarTexas" style="text-decoration: none; background: #C8102E; color: #FFFFFF; font-family: Oswald, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; padding: 13px 26px; border-radius: 3px; border: 2px solid #F2C94C">FOLLOW SAM</a>
 <a href="#fight" style="text-decoration: none; background: rgba(7,20,43,0.8); color: #FFFFFF; font-family: Oswald, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; padding: 13px 26px; border-radius: 3px; border: 2px solid #FFFFFF">WHAT I FIGHT FOR</a>
+</div>
+</div>
+</div>
+
+<div style="background: #07142B; border-top: 2px solid #F2C94C; border-bottom: 2px solid #F2C94C">
+<div class="strip" style="max-width: 1160px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 3px; color: #FFFFFF">
+<div>PUBLIC SAFETY</div><div class="sep" aria-hidden="true" style="color: #F2C94C">|</div><div>COMMUNITY</div><div class="sep" aria-hidden="true" style="color: #F2C94C">|</div><div>ACCOUNTABILITY</div><div class="sep" aria-hidden="true" style="color: #F2C94C">|</div><div>SERVICE</div>
 </div>
 </div>
 

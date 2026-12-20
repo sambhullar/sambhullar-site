@@ -317,7 +317,7 @@ if(good){ok.textContent='Thank you. You are on the list.';ok.hidden=false;['su-f
 else{show('Sorry, that did not go through. Please try again in a moment.');}
 };
 var finished=false;var timer=setTimeout(function(){done(false);},20000);
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+try{fetch('https://script.google.com/macros/s/AKfycbxx_4ufmuLAkR13w00a9zHHEcfVycKIM0MijwCqmP-0ASm7YwIeblXG7Qb_PUqx1t2Yow/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){});}catch(e){}fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
 .then(function(r){return r.json().then(function(d){return r.ok&&d.success===true;});})
 .then(done).catch(function(){done(false);});
 }

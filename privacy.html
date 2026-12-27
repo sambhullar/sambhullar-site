@@ -61,10 +61,23 @@ h1,h2,h3,.slogan{text-wrap:balance}
 .foot{flex-direction:column;align-items:center;text-align:center;gap:6px !important}}
 @media (min-width:560px) and (max-width:899px){.nav{flex-direction:column;justify-content:center !important;gap:8px !important;padding:14px 16px !important}.nav-links{justify-content:center;gap:16px !important;font-size:15px !important;letter-spacing:1px !important}.nav-links a:last-child{padding:10px 14px !important}}
 @media (max-width:359px){.ribbon{font-size:11.5px !important;letter-spacing:1px !important;padding:8px 16px !important}.strip{font-size:13px !important;letter-spacing:1.2px !important}.nav-links{gap:12px !important;font-size:14px !important}}
-@media (min-width:900px) and (max-width:1049px){.nav-links{gap:16px !important;font-size:15px !important;letter-spacing:1px !important}}
-@media (max-width:899px){.nav-links{row-gap:4px !important}}
-@media (max-width:389px){.nav-links{column-gap:12px !important;font-size:14px !important;letter-spacing:.5px !important}}
-@media (max-width:339px){.nav-links{column-gap:10px !important;font-size:13px !important;letter-spacing:.3px !important}}
+@media (min-width:900px) and (max-width:1099px){.nav-links{gap:16px !important;font-size:15px !important;letter-spacing:1px !important}}
+@media (min-width:900px) and (max-width:959px){.nav-links{gap:13px !important;font-size:14px !important;letter-spacing:.6px !important}}
+.plans{display:contents}.fold{display:none;font:inherit;white-space:nowrap}.nav-links .plans a{padding:12px 0 !important}
+@media (max-width:767px){
+.nav{display:grid !important;grid-template-columns:auto auto;justify-content:space-between !important;align-items:center !important;gap:2px 14px !important;padding:10px 20px 6px !important}
+.nav-links{display:contents !important;font-size:16px !important;letter-spacing:1px !important}
+.nav-links>a:last-child{grid-area:1/2;justify-self:end;font-size:15px;line-height:24px;padding:10px 14px !important;white-space:nowrap}
+.fold{display:inline-flex;grid-area:2/2;justify-self:end;align-items:center;gap:10px;margin:0;border:0;padding:12px 2px 12px 0;background:none;color:#FFF;line-height:1.5;letter-spacing:inherit;cursor:pointer}
+.fold::after{content:"";width:9px;height:9px;border:solid #F2C94C;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.fold[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.fold.here span{text-decoration:underline #F2C94C 3px;text-underline-offset:9px}
+.fold:focus-visible{outline:3px solid #F2C94C;outline-offset:2px}
+.plans{display:none;grid-area:3/1/auto/3;flex-direction:column;margin-bottom:4px}
+.plans.open{display:flex}
+.nav-links .plans a{padding:13px 0 !important;border-top:1px solid #33456A;font-size:17px}
+}
+@media (max-width:355px){.nav{padding-left:16px !important;padding-right:16px !important;column-gap:8px !important}.nav-links{font-size:15px !important;letter-spacing:.5px !important}.nav-links>a:last-child{font-size:14px;letter-spacing:.5px;padding:10px 11px !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #signup{scroll-margin-top:16px}
 textarea:focus-visible{outline:3px solid #F2C94C;outline-offset:2px}
@@ -85,6 +98,7 @@ textarea:focus-visible{outline:3px solid #F2C94C;outline-offset:2px}
 <noscript><style>@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-600-normal.woff2) format('woff2');unicode-range:U+20,U+41-49,U+4C-50,U+52-59,U+7C}
 @font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2');unicode-range:U+20,U+27,U+2C-2E,U+41-50,U+52-5A}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0,U+A9,U+B7}</style></noscript>
+<noscript><style>.fold{display:none !important}.plans{display:contents !important}@media (max-width:767px){.nav{display:flex !important}.nav-links{display:flex !important}.nav-links .plans a{border:0;font-size:inherit}}</style></noscript>
 </head>
 <body>
 <div style="background: #07142B">
@@ -97,13 +111,19 @@ textarea:focus-visible{outline:3px solid #F2C94C;outline-offset:2px}
 </a>
 <div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 1.5px">
 <a href="index.html#about" style="text-decoration: none; color: #FFFFFF; padding: 12px 0">ABOUT SAM</a>
-<a href="index.html#fight" style="text-decoration: none; color: #FFFFFF; padding: 12px 0">WHAT I FIGHT FOR</a>
+<button class="fold" type="button" aria-expanded="false" aria-controls="plans"><span>WHAT I FIGHT FOR</span></button>
+<div class="plans" id="plans">
 <a href="/pearland-senior-property-tax-exemption/" style="text-decoration: none; color: #FFFFFF; padding: 12px 0">SENIOR TAX PLAN</a>
 <a href="/is-pearland-texas-safe/" style="text-decoration: none; color: #FFFFFF; padding: 12px 0">SAFE STREETS PLAN</a>
+<a href="/pearland-city-council-meeting/" style="text-decoration: none; color: #FFFFFF; padding: 12px 0">OPEN GOVERNMENT PLAN</a>
+</div>
 <a href="index.html#signup" style="text-decoration: none; background: #C8102E; color: #FFFFFF; padding: 12px 22px; border-radius: 3px">STAND WITH SAM</a>
 </div>
 </div>
 </header>
+<script>(function(){var b=document.querySelector('.fold'),p=document.getElementById('plans');
+b.onclick=function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.classList.toggle('open',o)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){b.click();b.focus()}})})()</script>
 
 <main style="background: #FFFFFF">
 <div class="pv">

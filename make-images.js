@@ -18,9 +18,9 @@ const banner = [
   ['hero-1600', 2560, 1600, 900, 65, false],
   ['hero-1920', 2560, 1920, 1080, 65, true],
   ['hero-2560', 2560, 2560, 1440, 65, true],
-  ['about-bg-200', 200, 200, 1440, 60, true],       // faint backdrop behind About Sam
-  ['about-bg-520', 520, 520, 1440, 60, true],
-  ['about-bg-1024', 1024, 1024, 1440, 60, true],
+  ['about-bg-520', 520, 520, 1440, 60, true],       // faint backdrop behind About Sam: phones
+  ['about-bg-1024', 1024, 1024, 1440, 60, true],    // tablets
+  ['about-bg-1600', 2560, 1600, 900, 50, true],     // computers
 ];
 const portrait = [440, 640, 781];
 

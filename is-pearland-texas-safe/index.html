@@ -670,5 +670,23 @@ f.addEventListener('blur',function(){if(!f.value){f.value='1,000';h=1000;draw()}
 draw();
 })();
 </script>
+<script>
+/* Counts visits. No cookies, no names, no addresses. Open any page with ?me=1 once to leave this device out. */
+(function(){try{
+var q=new URLSearchParams(location.search),L=null,S=null;
+try{L=localStorage;S=sessionStorage;}catch(e){}
+if(q.get('me')==='1'&&L)L.setItem('notme','1');
+if(q.get('me')==='0'&&L)L.removeItem('notme');
+if((L&&L.getItem('notme'))||navigator.webdriver||location.hostname!=='www.sambhullar.com')return;
+var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+var f=q.get('from')||'',inside=r==='www.sambhullar.com';
+var from=f==='card'?'Door card':f==='ad'?'Facebook ad':inside?'':(q.has('fbclid')||/facebook|fb\.me|messenger/.test(r))?'Facebook':/google\./.test(r)?'Google':r?'Other site':'Typed in or text';
+var sent=false;
+function go(){if(sent||document.visibilityState==='hidden')return;sent=true;
+var first=S?!S.getItem('seen'):!inside;if(S)S.setItem('seen','1');
+fetch('https://script.google.com/macros/s/AKfycbzyln5a5sHOm3d01e4BcZX53r2QQAO9AIo0gx-29XxnWaLnyMuQBRfr7dtdlrvS4OtM/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:location.pathname,from:from,phone:matchMedia('(max-width: 799px)').matches,first:first})}).catch(function(){});}
+setTimeout(go,2000);document.addEventListener('visibilitychange',function(){if(!sent)setTimeout(go,2000);});
+}catch(e){}})();
+</script>
 </body>
 </html>

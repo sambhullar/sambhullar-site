@@ -134,6 +134,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList
 <h2>What I collect</h2>
 <p>From the form, only what you choose to type: your name, email and ZIP code, and, if you add them, a phone number, a street address, your answer to my question, and whether you are willing to help.</p>
 <p>I also count visits, so I know which pages people read. Each count holds the page, the date and time, the kind of place you came from (such as Facebook, Google or a door card), and whether you used a phone or a computer. It does not hold your name or your IP address. It uses no cookies. Your browser remembers that you were already counted until you close the tab. The counts are kept in a private spreadsheet in my Google account, and Google handles the connection under its own privacy policy. I do not use advertising tools on this site.</p>
+<p id="count">If you do not want your visits counted, tap this button. Your browser will remember it until its data is cleared.</p>
+<button id="nocount" type="button" aria-describedby="nocountmsg" style="font: 700 17px/1.4 Inter, system-ui, sans-serif; background: #07142B; color: #FFFFFF; border: 0; border-radius: 3px; padding: 13px 22px; cursor: pointer">Don't count this device</button>
+<p id="nocountmsg" role="status" style="margin: 10px 0 14px; font-weight: 700"></p>
+<script>(function(){var b=document.getElementById('nocount'),m=document.getElementById('nocountmsg'),t='This device is not being counted.';
+try{if(new URLSearchParams(location.search).get('me')==='1')localStorage.setItem('notme','1');if(localStorage.getItem('notme')){b.hidden=true;m.textContent=t;}}catch(e){}
+b.onclick=function(){try{localStorage.setItem('notme','1');b.hidden=true;m.textContent=t;}catch(e){m.textContent='This browser did not let me save that choice.';}};})()</script>
 <h2>How it reaches me</h2>
 <p>The form is delivered to my email inbox by a form service called Web3Forms. Web3Forms and the companies it works with keep a copy of each form for a limited time (up to three years) and record technical details, such as your IP address and browser type, to deliver the form and block spam.</p>
 <p>A copy of each form is also saved to a private spreadsheet in my Google account, so I have one list in one place. Google stores that spreadsheet for me.</p>
@@ -178,7 +184,7 @@ var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(e
 var f=q.get('from')||'',inside=r==='www.sambhullar.com';
 var from=f==='card'?'Door card':f==='ad'?'Facebook ad':inside?'':(q.has('fbclid')||/facebook|fb\.me|messenger/.test(r))?'Facebook':/google\./.test(r)?'Google':r?'Other site':'Typed in or text';
 var sent=false;
-function go(){if(sent||document.visibilityState==='hidden')return;sent=true;
+function go(){if(sent||document.visibilityState==='hidden'||(L&&L.getItem('notme')))return;sent=true;
 var first=S?!S.getItem('seen'):!inside;if(S)S.setItem('seen','1');
 fetch('https://script.google.com/macros/s/AKfycbzyln5a5sHOm3d01e4BcZX53r2QQAO9AIo0gx-29XxnWaLnyMuQBRfr7dtdlrvS4OtM/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:location.pathname,from:from,phone:matchMedia('(max-width: 799px)').matches,first:first})}).catch(function(){});}
 setTimeout(go,2000);document.addEventListener('visibilitychange',function(){if(!sent)setTimeout(go,2000);});
